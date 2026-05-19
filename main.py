@@ -12,7 +12,7 @@ ui = DisplayHelper()
 
 @click.group()
 def cli():
-    """DepSolve CLI: Sistem Manajemen Dependensi Berbasis Graph (UAS Edition)"""
+    """DepSolve CLI: Sistem Manajemen Dependensi Berbasis Graph"""
     pass
 
 @cli.command()

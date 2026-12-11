@@ -4,6 +4,7 @@ from src.models.package import Package
 from src.models.installed_package import InstalledPackage
 from src.resolver.dependency_resolver import DependencyResolver
 from src.logger import AppLogger  # Tambah import logger
+from sqlalchemy import text
 from sqlalchemy.exc import OperationalError
 
 class InstallService:
@@ -25,7 +26,7 @@ class InstallService:
         db = self._get_session()
         try:
             # 1. Cek Koneksi DB dulu (Safety First)
-            db.execute("SELECT 1")
+            db.execute(text("SELECT 1"))
             
             # 2. Dapatkan antrian dari Resolver
             # Kita panggil resolver untuk hitung urutan & validasi versi

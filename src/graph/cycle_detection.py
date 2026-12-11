@@ -28,6 +28,39 @@ class CycleDetector:
         rec_stack.remove(v)
         return False
 
+    def find_cycle(self, start=None):
+        """
+        Mencari circular dependency dan mengembalikan jalurnya, mis. ['A', 'B', 'C', 'A'].
+        Jika `start` diberikan, hanya node yang bisa dijangkau dari `start` yang diperiksa.
+        Mengembalikan None jika tidak ada cycle.
+        """
+        visited = set()
+        path = []        # jalur DFS aktif (urutan), dipakai untuk menyusun cycle
+        on_path = set()  # lookup O(1) untuk node yang ada di jalur aktif
+
+        def dfs(v):
+            visited.add(v)
+            path.append(v)
+            on_path.add(v)
+            for neighbor in self.adj_list.get(v, []):
+                if neighbor in on_path:
+                    return path[path.index(neighbor):] + [neighbor]
+                if neighbor not in visited:
+                    found = dfs(neighbor)
+                    if found:
+                        return found
+            path.pop()
+            on_path.remove(v)
+            return None
+
+        roots = [start] if start is not None else list(self.adj_list)
+        for node in roots:
+            if node in self.adj_list and node not in visited:
+                found = dfs(node)
+                if found:
+                    return found
+        return None
+
 # Tes Logika
 if __name__ == "__main__":
     # Test 1: Graph Aman (Data dari Seed kita)

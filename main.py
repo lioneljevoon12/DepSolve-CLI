@@ -3,6 +3,8 @@ from src.cli.display import DisplayHelper
 from src.services.install_service import InstallService
 from src.services.remove_service import RemoveService
 from src.commands.tree import TreeCommand
+from src.commands.check import CheckCommand
+from src.commands.conflicts import ConflictsCommand
 from src.database.connection import SessionLocal
 from src.models.package import Package
 from src.models.installed_package import InstalledPackage
@@ -42,6 +44,21 @@ def tree(package_name):
     ui.print_banner()
     cmd = TreeCommand()
     cmd.run(package_name)
+
+@cli.command()
+@click.argument('package_name')
+def check(package_name):
+    """Mendeteksi circular dependency pada sebuah paket (DFS)."""
+    ui.print_banner()
+    if not CheckCommand().run(package_name):
+        raise SystemExit(1)
+
+@cli.command()
+def conflicts():
+    """Mendeteksi konflik versi antar paket yang terinstal."""
+    ui.print_banner()
+    if not ConflictsCommand().run():
+        raise SystemExit(1)
 
 @cli.command(name="list")
 def list_installed():

@@ -172,22 +172,41 @@ pip install -r requirements.txt
 Pastikan MySQL sudah berjalan, lalu buat database dan import skema:
 
 ```bash
-mysql -u root -p < database/schema.sql
+mysql -u root -p < depsolve.sql
 ```
 
-Edit file konfigurasi koneksi database di `config.py`:
+Salin `.env.example` menjadi `.env`, lalu isi kredensial koneksi database:
 
-```python
-DB_HOST = "localhost"
-DB_USER = "root"
-DB_PASSWORD = "your_password"
-DB_NAME = "depsolve"
+```env
+DB_HOST=localhost
+DB_USER=root
+DB_PASSWORD=your_password
+DB_NAME=depsolve
+```
+
+Isi data awal (opsional):
+
+```bash
+python -m src.database.seed
 ```
 
 ### 5. Jalankan Aplikasi
 
 ```bash
 python main.py --help
+```
+
+Atau install sebagai command `depsolve`:
+
+```bash
+pip install -e .
+depsolve --help
+```
+
+### 6. Jalankan Test
+
+```bash
+pytest tests
 ```
 
 ---
